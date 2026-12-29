@@ -8,3 +8,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # One PR a month instead of one per action: less to merge, and no way to
+    # fill the default limit of five open PRs, past which no new ones appear.
+    groups:
+      actions:
+        patterns:
+          - '*'
