@@ -46,6 +46,16 @@ floor comes from edition 2024 and is checked in CI:
 cargo install --git https://github.com/rmrfus/agrf --locked
 ```
 
+### With Homebrew
+
+The formula lives in this repo, so the tap needs its URL. It builds from
+source and installs the man page too:
+
+```sh
+brew tap rmrfus/agrf https://github.com/rmrfus/agrf
+brew install rmrfus/agrf/agrf
+```
+
 ### Prebuilt binaries
 
 Static musl binaries for x86_64 / aarch64 / armv7 hang off each
