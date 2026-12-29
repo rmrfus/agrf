@@ -83,6 +83,10 @@ fn piped_follow_output_carries_no_cursor_escapes() -> io::Result<()> {
     // Redrawing in place is for a terminal. Down a pipe the frames are plain
     // lines, or anything reading them gets escape sequences in its data.
     let got = run(&["-f", "-w", "4"], "1\n2\n3\n")?;
+    // Empty output carries no escapes either, so pin that the frames are
+    // actually there: one plain line per input line, and a clean exit.
+    assert_eq!(got.code, Some(0), "stderr: {}", got.stderr);
+    assert_eq!(got.stdout.lines().count(), 3, "output: {:?}", got.stdout);
     assert!(!got.stdout.contains('\u{1b}'), "output: {:?}", got.stdout);
     Ok(())
 }
