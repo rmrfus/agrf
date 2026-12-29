@@ -84,6 +84,21 @@ jobs:
           path: dist
           merge-multiple: true
 
+      # The binary is what gets published, so it is what is checked against
+      # the tag: a tag that disagrees with Cargo.toml would otherwise ship
+      # binaries whose --version names another release. The x86_64 build is
+      # the one this runner can execute.
+      - name: Check binary version against tag
+        working-directory: dist
+        run: |
+          chmod +x agrf-x86_64-linux
+          got=$(./agrf-x86_64-linux --version)
+          want="agrf ${GITHUB_REF_NAME#v}"
+          if [ "$got" != "$want" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} but the binary reports '${got}'"
+            exit 1
+          fi
+
       # tar preserves the exec bit that upload-artifact and bare gzip drop.
       # Loop + glob so adding a target means editing only the build matrix.
       - name: Package and checksum
