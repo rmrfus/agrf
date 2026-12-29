@@ -58,7 +58,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      # Pinned to the v1 branch with the version as an *input*, not as the ref.
+      # Pinned to the v1 tag with the version as an *input*, not as the ref.
       # On the version branches (@1.85.0) there is no `toolchain` input at all
       # and the floor is baked into the ref, so an action bump would silently
       # move it; here `toolchain` is required with no default, so dropping it
