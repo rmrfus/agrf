@@ -30,8 +30,6 @@ struct Args {
     min: Floor,
 
     /// Y-axis maximum; values above are clamped. Default: auto (window max).
-    /// Must be finite, like --min: a non-finite ceiling makes the span
-    /// non-finite and the graph comes out blank with no indication of why.
     #[arg(short, long, value_parser = parse_max)]
     max: Option<f64>,
 
@@ -74,6 +72,8 @@ fn parse_floor(s: &str) -> Result<Floor, String> {
     }
 }
 
+/// Any finite number. A non-finite ceiling is rejected for the same reason as
+/// a non-finite floor: a blank graph with no indication of why.
 fn parse_max(s: &str) -> Result<f64, String> {
     match s.parse::<f64>() {
         Ok(v) if v.is_finite() => Ok(v),

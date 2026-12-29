@@ -33,8 +33,8 @@ Pull it into a NixOS / home-manager flake as an input:
 inputs.agrf.url = "github:rmrfus/agrf";
 inputs.agrf.inputs.nixpkgs.follows = "nixpkgs";   # reuse your nixpkgs, not agrf's pin
 # then, where inputs + pkgs are in scope:
-environment.systemPackages = [ inputs.agrf.packages.${pkgs.system}.default ];
-# home-manager: home.packages = [ inputs.agrf.packages.${pkgs.system}.default ];
+environment.systemPackages = [ inputs.agrf.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+# home-manager: the same list under home.packages
 ```
 
 ### With Cargo

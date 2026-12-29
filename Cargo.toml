@@ -9,7 +9,6 @@ edition = "2024"
 # to track the newest feature actually used rather than being decorative.
 rust-version = "1.85"
 description = "Numbers in, braille sparkline out"
-homepage = "https://github.com/rmrfus/agrf"
 repository = "https://github.com/rmrfus/agrf"
 license = "MIT"
 
@@ -17,8 +16,8 @@ license = "MIT"
 # Default features stay on deliberately. Trimming to the minimal set saves
 # 20 KB of 795 (2.6%) and costs `suggestions`: a typo'd `--widht` stops
 # answering "a similar argument exists: '--width'" and starts suggesting you
-# meant it as a value. For a tool with four long flags that trade is the wrong
-# way round.
+# meant it as a value. For a tool that is all flags that trade is the wrong way
+# round.
 clap = { version = "4", features = ["derive"] }
 
 # The no-panic rule, machine-checked. These live in clippy's `restriction`
