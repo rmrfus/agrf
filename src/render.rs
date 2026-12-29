@@ -189,7 +189,8 @@ pub fn blocks(values: &[Option<f64>], opts: &Opts) -> String {
     for cr in 0..opts.height {
         // The eight pixel rows this character row is made of. The glyph is a
         // fill from the bottom, so a column's level is just how many of them
-        // are set — the bar is contiguous by construction.
+        // are set — which holds because a bar is anchored at the bottom of the
+        // grid, so the pixels set in any cell are always its lowest ones.
         let cell = &grid[cr * 8..(cr + 1) * 8];
         for cc in 0..opts.width {
             let filled = cell.iter().filter(|row| row[cc]).count();
