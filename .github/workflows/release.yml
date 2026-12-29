@@ -4,6 +4,16 @@ on:
   push:
     tags:
       - 'v*'
+  # Without these the pins below would be exercised only by a tag, and a bad
+  # bump would surface as a failed release. A PR that touches this file builds
+  # the matrix without publishing; that includes Dependabot's, and an
+  # install-action bump moves cargo-zigbuild with it, since the version comes
+  # from the manifest inside the pinned commit. workflow_dispatch is the same
+  # dry run on demand, for a change that reached main without a PR.
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+  workflow_dispatch:
 
 # Only the publishing job writes; the build matrix just compiles.
 permissions:
@@ -62,6 +72,8 @@ jobs:
   release:
     name: Publish release
     needs: build
+    # `push` fires only for tags; a PR or a manual run stops after the build.
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write
